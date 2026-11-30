@@ -25,8 +25,9 @@
 
             <ImageView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="250dp"
                 android:src="@drawable/img"
+                android:scaleType="centerCrop"
                 android:background="@color/white"/>
 
             <LinearLayout
@@ -56,72 +57,92 @@
                         android:textColor="@color/primary_green" />
                     <!-- Title of Page-->
                     <TextView
+                        android:id="@+id/recipeTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/lemon_basil_orzo"
                         android:textColor="@color/black"
-                        android:fontFamily="@font/lora_font"
+                        android:textStyle="bold"
                         android:textSize="30sp" />
 
                     <TextView
+                        android:id="@+id/recipeDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="A little sunshine in a bowl. Tender orzo, golden zucchini and a generous handful of basil."/>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="10dp">
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
 
                         <ImageView
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/ic_time"/>
-                        <TextView
-                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
+                            android:src="@drawable/ic_time" />
+
+                        <TextView
+                            android:id="@+id/recipeTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
                             android:layout_marginTop="2dp"
                             android:text="25 min"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
+
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:src="@drawable/ic_time"/>
+                            android:src="@drawable/ic_time" />
+
                         <TextView
+                            android:id="@+id/recipeDif"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
+                            android:layout_marginStart="8dp"
                             android:layout_marginTop="2dp"
                             android:text="Easy"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
+
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:src="@drawable/ic_leaf"/>
+                            android:src="@drawable/ic_leaf" />
+
                         <TextView
+                            android:id="@+id/dietary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_weight="1"
+                            android:text="Vegetarian"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/edit_description"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:layout_marginTop="2dp"
-                            android:text="Vegetarian"
-                            android:textStyle="bold"/>
+                            android:clickable="true"
+                            android:text="@string/edit"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
                     <Button
                         android:id="@+id/add_meal_button"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="10dp"
                         android:backgroundTint="@color/colorPrimary"
                         android:drawableTint="@color/white"
                         android:drawableLeft="@drawable/ic_planner"
                         android:text="Add to Meal Plan"/>
                 </LinearLayout>
             </LinearLayout>
-<!-- Ingredients Section-->
+<!--Ingredients Section-->
             <LinearLayout
                 android:id="@+id/ingredient_list"
                 android:layout_width="match_parent"
@@ -130,204 +151,40 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="20dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+        <!-- Ingredients Header-->
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:text="Ingredients"
                     android:textColor="@color/primary_green"
-                    android:textSize="20sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
                     <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Orzo"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
-
-                    <TextView
+                        android:id="@+id/edit_ingredients"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="160 g"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
-
+                        android:textStyle="bold"
+                        android:text="@string/edit"
+                        android:clickable="true"
+                        android:textSize="14sp"/>
                 </LinearLayout>
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
+                    <!-- Dynamic Ingredient Rows -->
+                    <LinearLayout
+                        android:id="@+id/ingredientRows"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Zucchini"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
+                        android:orientation="vertical" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1 medium"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
 
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Fresh basil"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1 handful"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Frozen Peas"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="100 g"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Parmesan"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="30 g"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Olive Oil"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="2 tbsp"
-                        android:textSize="15sp"
-                        android:textColor="@color/nav_gray"/>
-
-                </LinearLayout>
 <!--Add Ingredients Button-->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.75dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/colorSecondary"/>
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -343,8 +200,8 @@
                         android:drawableTint="@color/white"
                         android:text="Add Ingredients to Groceries" />
                 </LinearLayout>
-<!-- Let's cook Section-->
 
+<!-- Let's cook Section-->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -352,14 +209,30 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="20dp">
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:text="Let's cook"
-                        android:textSize="20sp"
+                        android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="@color/black"
                         android:layout_marginBottom="15dp"/>
+
+                        <TextView
+                            android:id="@+id/edit_instructions"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:text="@string/edit"
+                            android:clickable="true"
+                            android:textSize="14sp"/>
+
+                    </LinearLayout>
 
                     <!-- Step 1 -->
                     <LinearLayout
@@ -495,13 +368,29 @@
                         android:padding="16dp"
                         android:background="@color/faded_green">
 
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:text="Make it yours"
                             android:textStyle="bold"
                             android:textColor="@color/primary_green"
                             android:textSize="15sp"/>
+
+                            <TextView
+                                android:id="@+id/edit_tips"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:contextClickable="true"
+                                android:textStyle="bold"
+                                android:text="@string/edit"
+                                android:clickable="true"
+                                android:textSize="14sp"/>
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -509,13 +398,10 @@
                             android:layout_marginTop="8dp"
                             android:text="No zucchini? Try asparagus or a handful of spinach. A good recipe leaves room for you."
                             android:textSize="14sp"
-                            android:lineSpacingExtra="3dp"
                             android:textColor="@color/primary_green"/>
 
                     </LinearLayout>
-
                 </LinearLayout>
-
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

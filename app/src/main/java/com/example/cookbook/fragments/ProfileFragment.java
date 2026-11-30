@@ -55,10 +55,12 @@ public class ProfileFragment extends Fragment {
 //            firstName.setText(userFirstName);   <-- From Create Account or Stored Information
 //            lastName.setText(userLastName);       <-- From Create Account or Stored Information
             email.setText(emailText.getText().toString());
+
             //Adds input to dialog layout
             layout.addView(firstName);
             layout.addView(lastName);
             layout.addView(email);
+
             //Creates dialog(popup) with save or cancel options
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle("Edit Profile")
@@ -66,7 +68,6 @@ public class ProfileFragment extends Fragment {
                     .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
                     //Updates profile information when user saves changes
                     .setPositiveButton("Save", (dialog, which) -> {
-
                         String first = firstName.getText().toString().trim();
                         String last = lastName.getText().toString().trim();
                         String emailAddress = email.getText().toString().trim();

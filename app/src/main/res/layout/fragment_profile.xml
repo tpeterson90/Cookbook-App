@@ -84,8 +84,9 @@
 <!--Profile Image-->
     <FrameLayout
         android:id="@+id/layoutImage"
-        android:layout_width="56dp"
-        android:layout_height="56dp">
+        android:layout_width="60dp"
+        android:layout_height="60dp">
+
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imageProfile"
             android:layout_width="match_parent"
@@ -132,7 +133,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="20dp"
-            android:contextClickable="true"
             android:textStyle="bold"
             android:text="@string/edit"
             android:clickable="true"
@@ -236,7 +236,7 @@
             android:text="@string/the_way_you_cook"
             android:fontFamily="@font/lora_font"
             android:textStyle="bold"
-            android:paddingTop="20dp"
+            android:paddingTop="22dp"
             android:paddingBottom="10dp"/>
 <!-- First Row-->
     <LinearLayout
@@ -359,7 +359,7 @@
             android:text="MAKE YOURSELF AT HOME"
             android:fontFamily="@font/lora_font"
             android:textStyle="bold"
-            android:paddingTop="20dp"
+            android:paddingTop="22dp"
             android:paddingBottom="10dp"/>
 <!--Meal Reminders-->
         <LinearLayout

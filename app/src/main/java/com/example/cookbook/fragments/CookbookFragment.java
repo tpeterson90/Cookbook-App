@@ -29,7 +29,7 @@ public class CookbookFragment extends Fragment {
 // Find the Recipe Details button
         Button recipeButton = view.findViewById(R.id.recipeButton);
 
-// Open the recipe details page when clicked
+// Open the recipe details page when button clicked
         recipeButton.setOnClickListener(v -> {
 
             requireActivity().getSupportFragmentManager()
@@ -37,7 +37,6 @@ public class CookbookFragment extends Fragment {
                     .hide(this)
                     .add(R.id.fragmentContainer, new RecipeDetailFragment(), "recipe_detail")
                     .commit();
-
         });
 
         return view;
