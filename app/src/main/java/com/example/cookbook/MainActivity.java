@@ -1,9 +1,9 @@
 package com.example.cookbook;
 
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
-import com.google.firebase.auth.FirebaseAuth;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -20,35 +20,39 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.example.cookbook.fragments.CookbookFragment;
 import com.example.cookbook.fragments.GroceriesFragment;
+import com.example.cookbook.fragments.MyPantryFragment;
 import com.example.cookbook.fragments.PlannerFragment;
 import com.example.cookbook.fragments.ProfileFragment;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String KEY_CURRENT_PAGE = "current_page";
 
-    //Tags for each fragment page
     private static final String TAG_COOKBOOK = "page_cookbook";
     private static final String TAG_GROCERIES = "page_groceries";
     private static final String TAG_PLANNER = "page_planner";
     private static final String TAG_PROFILE = "page_profile";
+    private static final String TAG_MY_PANTRY = "page_pantry";
 
-//    private static final String TAG_RECIPE_DETAIL = "page_recipe_detail";
-
-    //Drawer Menu and bottom bar
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private BottomNavigationView bottomNavigation;
-    private int currentPageId = R.id.nav_cookbook;
 
+    private int currentPageId = R.id.nav_cookbook;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
+        /*
+         * Require the user to be signed in before entering the app.
+         */
         FirebaseAuth firebaseAuth =
                 FirebaseAuth.getInstance();
 
@@ -69,127 +73,351 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-        WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        //find by id
-        drawerLayout = findViewById(R.id.drawerLayout);
-        navigationView = findViewById(R.id.navigationView);
-        bottomNavigation = findViewById(R.id.bottomNavigation);
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        WindowCompat.enableEdgeToEdge(
+                getWindow()
+        );
 
-        setSupportActionBar(toolbar);
+        setContentView(
+                R.layout.activity_main
+        );
 
-        ActionBarDrawerToggle drawerToggle = new ActionBarDrawerToggle(
-                this, drawerLayout, toolbar,
-                R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-        drawerLayout.addDrawerListener(drawerToggle);
+        drawerLayout =
+                findViewById(
+                        R.id.drawerLayout
+                );
+
+        navigationView =
+                findViewById(
+                        R.id.navigationView
+                );
+
+        bottomNavigation =
+                findViewById(
+                        R.id.bottomNavigation
+                );
+
+        bottomNavigation
+                .setItemActiveIndicatorColor(
+                        ColorStateList.valueOf(
+                                getColor(
+                                        R.color.nav_active_indicator
+                                )
+                        )
+                );
+
+        MaterialToolbar toolbar =
+                findViewById(
+                        R.id.toolbar
+                );
+
+        setSupportActionBar(
+                toolbar
+        );
+
+        ActionBarDrawerToggle drawerToggle =
+                new ActionBarDrawerToggle(
+                        this,
+                        drawerLayout,
+                        toolbar,
+                        R.string.navigation_drawer_open,
+                        R.string.navigation_drawer_close
+                );
+
+        drawerLayout.addDrawerListener(
+                drawerToggle
+        );
+
         drawerToggle.syncState();
 
+        navigationView
+                .setNavigationItemSelectedListener(
+                        item -> {
 
-        //The drawer and the bottom bar both just call showPage().
-        // Returning true tells them to show the tapped item as selected.
-        navigationView.setNavigationItemSelectedListener(item -> {
-            showPage(item.getItemId());
-            return true;
-        });
-        bottomNavigation.setOnItemSelectedListener(item -> {
-            showPage(item.getItemId());
-            return true;
-        });
+                            showPage(
+                                    item.getItemId()
+                            );
 
-        //Window insets: the sizes of the status bar, navigation bar and camera cut-out.
-        final AppBarLayout appBarLayout = findViewById(R.id.appBarLayout);
-        final View fragmentContainer = findViewById(R.id.fragmentContainer);
+                            return true;
+                        }
+                );
 
-        final View drawerHeader = navigationView.getHeaderView(0);
-        final int drawerHeaderPaddingTop = drawerHeader.getPaddingTop();
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets bars = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            appBarLayout.setPadding(bars.left, bars.top, bars.right, 0);
-            fragmentContainer.setPadding(bars.left, 0, bars.right, 0);
-            drawerHeader.setPadding(drawerHeader.getPaddingLeft(), drawerHeaderPaddingTop + bars.top,
-                    drawerHeader.getPaddingRight(), drawerHeader.getPaddingBottom());
-            return insets;
-        });
+        bottomNavigation
+                .setOnItemSelectedListener(
+                        item -> {
+
+                            showPage(
+                                    item.getItemId()
+                            );
+
+                            return true;
+                        }
+                );
+
+        AppBarLayout appBarLayout =
+                findViewById(
+                        R.id.appBarLayout
+                );
+
+        View fragmentContainer =
+                findViewById(
+                        R.id.fragmentContainer
+                );
+
+        View drawerHeader =
+                navigationView
+                        .getHeaderView(0);
+
+        int drawerHeaderPaddingTop =
+                drawerHeader.getPaddingTop();
+
+        ViewCompat
+                .setOnApplyWindowInsetsListener(
+                        findViewById(
+                                R.id.main
+                        ),
+                        (view, insets) -> {
+
+                            Insets bars =
+                                    insets.getInsets(
+                                            WindowInsetsCompat.Type.systemBars()
+                                                    | WindowInsetsCompat.Type.displayCutout()
+                                    );
+
+                            appBarLayout.setPadding(
+                                    bars.left,
+                                    bars.top,
+                                    bars.right,
+                                    0
+                            );
+
+                            fragmentContainer.setPadding(
+                                    bars.left,
+                                    0,
+                                    bars.right,
+                                    0
+                            );
+
+                            drawerHeader.setPadding(
+                                    drawerHeader.getPaddingLeft(),
+                                    drawerHeaderPaddingTop + bars.top,
+                                    drawerHeader.getPaddingRight(),
+                                    drawerHeader.getPaddingBottom()
+                            );
+
+                            return insets;
+                        }
+                );
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .add(R.id.fragmentContainer, new CookbookFragment(), TAG_COOKBOOK)
-                    .add(R.id.fragmentContainer, new GroceriesFragment(), TAG_GROCERIES)
-                    .add(R.id.fragmentContainer, new PlannerFragment(), TAG_PLANNER)
-                    .add(R.id.fragmentContainer, new ProfileFragment(), TAG_PROFILE) //Added about page
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .add(
+                            R.id.fragmentContainer,
+                            new CookbookFragment(),
+                            TAG_COOKBOOK
+                    )
+                    .add(
+                            R.id.fragmentContainer,
+                            new GroceriesFragment(),
+                            TAG_GROCERIES
+                    )
+                    .add(
+                            R.id.fragmentContainer,
+                            new PlannerFragment(),
+                            TAG_PLANNER
+                    )
+                    .add(
+                            R.id.fragmentContainer,
+                            new MyPantryFragment(),
+                            TAG_MY_PANTRY
+                    )
+                    .add(
+                            R.id.fragmentContainer,
+                            new ProfileFragment(),
+                            TAG_PROFILE
+                    )
                     .commitNow();
+
         } else {
-            currentPageId = savedInstanceState.getInt(KEY_CURRENT_PAGE, R.id.nav_cookbook);
+
+            currentPageId =
+                    savedInstanceState.getInt(
+                            KEY_CURRENT_PAGE,
+                            R.id.nav_cookbook
+                    );
         }
-        showPage(currentPageId);
+
+        showPage(
+                currentPageId
+        );
     }
-    //Remember the current page, so a rotation doesn't jump back to the Main Page.
+
     @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putInt(KEY_CURRENT_PAGE, currentPageId);
+    protected void onSaveInstanceState(
+            @NonNull Bundle outState) {
+
+        super.onSaveInstanceState(
+                outState
+        );
+
+        outState.putInt(
+                KEY_CURRENT_PAGE,
+                currentPageId
+        );
     }
 
-    private void showPage(int pageId) {
-        currentPageId = pageId;
+    private void showPage(
+            int pageId) {
 
-        //Show this page's Fragment and hide the other two. show/hide (instead of
-        // replace) keeps each page alive, with its scroll position and selections.
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        FragmentTransaction transaction = fragmentManager.beginTransaction();
-        String visibleTag = tagForPage(pageId);
-        for (String tag : new String[]{TAG_COOKBOOK, TAG_GROCERIES, TAG_PLANNER, TAG_PROFILE}) {
-            Fragment page = fragmentManager.findFragmentByTag(tag);
+        currentPageId =
+                pageId;
+
+        FragmentManager fragmentManager =
+                getSupportFragmentManager();
+
+        FragmentTransaction transaction =
+                fragmentManager
+                        .beginTransaction();
+
+        Fragment recipeDetail =
+                fragmentManager
+                        .findFragmentByTag(
+                                "recipe_detail"
+                        );
+
+        if (recipeDetail != null) {
+            transaction.remove(
+                    recipeDetail
+            );
+        }
+
+        String visibleTag =
+                tagForPage(
+                        pageId
+                );
+
+        for (String tag :
+                new String[]{
+                        TAG_COOKBOOK,
+                        TAG_GROCERIES,
+                        TAG_PLANNER,
+                        TAG_PROFILE,
+                        TAG_MY_PANTRY
+                }) {
+
+            Fragment page =
+                    fragmentManager
+                            .findFragmentByTag(
+                                    tag
+                            );
+
             if (page == null) {
                 continue;
             }
-            if (tag.equals(visibleTag)) {
-                transaction.show(page);
+
+            if (tag.equals(
+                    visibleTag)) {
+
+                transaction.show(
+                        page
+                );
+
             } else {
-                transaction.hide(page);
+
+                transaction.hide(
+                        page
+                );
             }
         }
+
         transaction.commit();
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(titleForPage(pageId));
+        if (getSupportActionBar()
+                != null) {
+
+            getSupportActionBar()
+                    .setTitle(
+                            titleForPage(
+                                    pageId
+                            )
+                    );
         }
 
-        navigationView.setCheckedItem(pageId);
-        bottomNavigation.getMenu().findItem(pageId).setChecked(true);
-        drawerLayout.closeDrawer(GravityCompat.START);
+        navigationView
+                .setCheckedItem(
+                        pageId
+                );
 
+        if (bottomNavigation
+                .getMenu()
+                .findItem(pageId)
+                != null) {
+
+            bottomNavigation
+                    .getMenu()
+                    .findItem(pageId)
+                    .setChecked(true);
+        }
+
+        drawerLayout
+                .closeDrawer(
+                        GravityCompat.START
+                );
     }
 
-    //Toolbar title for each page.
-    private int titleForPage(int pageId) {
-        if (pageId == R.id.nav_groceries) {
+    private int titleForPage(
+            int pageId) {
+
+        if (pageId
+                == R.id.nav_groceries) {
+
             return R.string.title_groceries;
-        } else if (pageId == R.id.nav_planner) {
+
+        } else if (pageId
+                == R.id.nav_planner) {
+
             return R.string.title_planner;
-        } else if (pageId == R.id.nav_profile){
+
+        } else if (pageId
+                == R.id.nav_pantry) {
+
+            return R.string.title_pantry;
+
+        } else if (pageId
+                == R.id.nav_profile) {
+
             return R.string.title_profile;
         }
+
         return R.string.title_cookbook;
     }
 
-    //Which Fragment tag belongs to a page.
-    private String tagForPage(int pageId) {
-        if (pageId == R.id.nav_groceries) {
+    private String tagForPage(
+            int pageId) {
+
+        if (pageId
+                == R.id.nav_groceries) {
+
             return TAG_GROCERIES;
-        } else if (pageId == R.id.nav_planner) {
+
+        } else if (pageId
+                == R.id.nav_planner) {
+
             return TAG_PLANNER;
-        }else if (pageId == R.id.nav_profile){
-            return TAG_PROFILE; //Added About page
+
+        } else if (pageId
+                == R.id.nav_pantry) {
+
+            return TAG_MY_PANTRY;
+
+        } else if (pageId
+                == R.id.nav_profile) {
+
+            return TAG_PROFILE;
         }
+
         return TAG_COOKBOOK;
     }
 }
