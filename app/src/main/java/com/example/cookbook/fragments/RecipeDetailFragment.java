@@ -41,6 +41,7 @@ public class RecipeDetailFragment extends Fragment {
         TextView recipeDiet = view.findViewById(R.id.dietary);
         TextView editIngredients = view.findViewById(R.id.edit_ingredients);
         TextView editInstructions = view.findViewById(R.id.edit_instructions);
+        TextView editNotes = view.findViewById(R.id.edit_tips);
 
 //Ingredient List with individual Names, Amounts, and Units
         ArrayList<String> ingredientNames = new ArrayList<>();
@@ -50,6 +51,7 @@ public class RecipeDetailFragment extends Fragment {
         ArrayList<String> instructionDescriptions = new ArrayList<>();
         LinearLayout ingredientRows = view.findViewById(R.id.ingredientRows);
         LinearLayout instructionRows = view.findViewById(R.id.instructionRows);
+
 
         //Placeholder instruction information
         instructionTitles.add("Cook the orzo");
@@ -491,7 +493,7 @@ public class RecipeDetailFragment extends Fragment {
 
             layout.addView(addStep);
 
-            //Creates dialog(popup) with title, save, and cancel options
+            //Creates dialog(popup) with title, save, and cancel options for instructions
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle("Edit Instructions")
                     .setView(scrollView)
@@ -513,6 +515,36 @@ public class RecipeDetailFragment extends Fragment {
                     })
                     .show();
         });
+
+        //Opens dialog popup for user to edit notes or tips
+        editNotes.setOnClickListener(v -> {
+            LinearLayout layout = new LinearLayout(requireContext());
+            layout.setOrientation(LinearLayout.VERTICAL);
+
+            int padding1 = (int) (54 * getResources().getDisplayMetrics().density);
+            layout.setPadding(padding1, padding1, padding1, padding1);
+
+            //Recipe Description
+            EditText tips = new EditText(requireContext());
+            tips.setHint("Recipe Notes, Tips, or Tricks");
+            tips.setText(tips.getText().toString());
+
+            // Add fields to dialog
+            layout.addView(tips);
+
+            //Creates dialog(popup) with title, save, and cancel options for instructions
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Edit Notes")
+                    .setView(layout)
+                    .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                    //Updates profile information when user saves changes
+                    .setPositiveButton("Save", (dialog, which) -> {
+
+                        editNotes.setText(tips.getText().toString().trim());
+                    })
+                    .show();
+        });
+
         return view;
     }
 

@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -34,6 +35,7 @@ public class ProfileFragment extends Fragment {
         TextView nameText = view.findViewById(R.id.textProfileName);
         TextView emailText = view.findViewById(R.id.textProfileEmail);
         TextView initialsText = view.findViewById(R.id.textAddImage);
+        ImageView helpFeedback  = view.findViewById(R.id.openFeeedback);
 
         //Opens edit popup when user clicks edit
         editButton.setOnClickListener(v -> {
@@ -129,6 +131,18 @@ public class ProfileFragment extends Fragment {
                 return true;
             });
             popup.show();
+        });
+        //Opens dialog popup for user to see Help and Feedback
+        helpFeedback.setOnClickListener(v -> {
+
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Help & Feedback")
+                    .setMessage("Have questions or need assistance?\n\n" +
+                            "Call: 1-800-HELP-ME\n\n" +
+                            "Have feedback or suggestions?\n\n" +
+                            "Email: yourKitchen@gmail.com")
+                    .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                    .show();
         });
         return view;
     }}
