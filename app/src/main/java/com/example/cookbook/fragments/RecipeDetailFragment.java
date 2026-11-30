@@ -6,6 +6,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import java.util.ArrayList;
+
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
@@ -38,14 +40,28 @@ public class RecipeDetailFragment extends Fragment {
         TextView recipeDifficulty = view.findViewById(R.id.recipeDif);
         TextView recipeDiet = view.findViewById(R.id.dietary);
         TextView editIngredients = view.findViewById(R.id.edit_ingredients);
+        TextView editInstructions = view.findViewById(R.id.edit_instructions);
 
 //Ingredient List with individual Names, Amounts, and Units
         ArrayList<String> ingredientNames = new ArrayList<>();
         ArrayList<Double> ingredientAmounts = new ArrayList<>();
         ArrayList<String> ingredientUnits = new ArrayList<>();
+        ArrayList<String> instructionTitles = new ArrayList<>();
+        ArrayList<String> instructionDescriptions = new ArrayList<>();
         LinearLayout ingredientRows = view.findViewById(R.id.ingredientRows);
+        LinearLayout instructionRows = view.findViewById(R.id.instructionRows);
 
-        //Place Holder information
+        //Placeholder instruction information
+        instructionTitles.add("Cook the orzo");
+        instructionDescriptions.add("Bring a pan of salted water to a boil. Cook the orzo for 9–11 minutes, adding the peas for the final 2 minutes. Save a cup of cooking water, then drain.");
+
+        instructionTitles.add("Golden edges, please");
+        instructionDescriptions.add("Dice the zucchini. Heat the olive oil in a wide pan and sauté for 4–6 minutes, until tender and golden. Season with salt and pepper.");
+
+        instructionTitles.add("Bring it all together");
+        instructionDescriptions.add("Toss the orzo and peas with the zucchini, lemon zest and juice. Stir in the parmesan and a splash of cooking water. Finish with torn basil and serve warm.");
+
+        //Placeholder ingredient information
         ingredientNames.add("Orzo");
         ingredientAmounts.add(160.0);
         ingredientUnits.add("g");
@@ -71,7 +87,7 @@ public class RecipeDetailFragment extends Fragment {
         int padding = (int) (8 * getResources().getDisplayMetrics().density);
         int dividerHeight = (int) getResources().getDisplayMetrics().density;
         int dividerMargin = (int) (20 * getResources().getDisplayMetrics().density);
-       //Creates ingredients rows on recipe page
+        //Creates ingredients rows on recipe page
         Runnable refreshIngredients = () -> {
             ingredientRows.removeAllViews();
 
@@ -145,7 +161,6 @@ public class RecipeDetailFragment extends Fragment {
             title.setText(recipeTitle.getText().toString());
 
             //Recipe Description
-            //TO DO Replace hints with titles for each section
             EditText description = new EditText(requireContext());
             description.setHint("Recipe Description");
             description.setText(recipeDescription.getText().toString());
@@ -280,32 +295,224 @@ public class RecipeDetailFragment extends Fragment {
                 layout.addView(row);
             }
 
-
-
             //Creates dialog(popup) with save or cancel options
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle("Edit Ingredients")
                     .setView(scrollView)
                     .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
-                    //Updates profile information when user saves changes
+                    //Updates ingredients information when user saves changes
                     .setPositiveButton("Save", (dialog, which) -> {
-                        //Clear original ingredients list
+
                         ingredientNames.clear();
                         ingredientAmounts.clear();
                         ingredientUnits.clear();
 
-                        //Loop through inputs and updates original ingredients list
                         for (int i = 0; i < nameInputs.size(); i++) {
                             ingredientNames.add(nameInputs.get(i).getText().toString());
-                            ingredientAmounts.add(i, Double.parseDouble(amountInputs.get(i).getText().toString()));
-                            ingredientUnits.add(i, unitInputs.get(i).getText().toString());
-                        }
-                        refreshIngredients.run();
 
+                            ingredientAmounts.add(
+                                    Double.parseDouble(amountInputs.get(i).getText().toString())
+                            );
+
+                            ingredientUnits.add(unitInputs.get(i).getText().toString());
+                        }
+
+                        refreshIngredients.run();
                     })
                     .show();
         });
 
+        // Displays instructions on recipe page
+        Runnable refreshInstructions = () -> {
+            instructionRows.removeAllViews();
+
+            for (int i = 0; i < instructionTitles.size(); i++) {
+
+                // Main horizontal row
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(android.view.Gravity.TOP);
+                row.setLayoutParams(new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                ));
+
+                // Step number
+                TextView number = new TextView(requireContext());
+                number.setText(String.valueOf(i + 1));
+                number.setGravity(android.view.Gravity.CENTER);
+                number.setTextColor(getResources().getColor(R.color.primary_green));
+                number.setBackgroundResource(R.drawable.step_circle);
+                number.setLayoutParams(new LinearLayout.LayoutParams(
+                        (int) (32 * getResources().getDisplayMetrics().density),
+                        (int) (32 * getResources().getDisplayMetrics().density)
+                ));
+
+                // Vertical layout for title and description
+                LinearLayout content = new LinearLayout(requireContext());
+                content.setOrientation(LinearLayout.VERTICAL);
+
+                LinearLayout.LayoutParams contentParams =
+                        new LinearLayout.LayoutParams(
+                                0,
+                                ViewGroup.LayoutParams.WRAP_CONTENT,
+                                1f
+                        );
+                contentParams.setMargins(padding + (int)(4 * getResources().getDisplayMetrics().density), 0, 0, 0);
+                content.setLayoutParams(contentParams);
+
+                // Instruction title
+                TextView title = new TextView(requireContext());
+                title.setText(instructionTitles.get(i));
+                title.setTextSize(16);
+                title.setTextColor(getResources().getColor(R.color.black));
+                title.setTypeface(null, android.graphics.Typeface.BOLD);
+
+                // Instruction description
+                TextView description = new TextView(requireContext());
+                description.setText(instructionDescriptions.get(i));
+                description.setTextSize(14);
+                description.setTextColor(getResources().getColor(R.color.black));
+                description.setLineSpacing(
+                        (int) (3 * getResources().getDisplayMetrics().density), 1f
+                );
+
+                // Add title and description to vertical layout
+                content.addView(title);
+                content.addView(description);
+
+                // Add number and content to horizontal row
+                row.addView(number);
+                row.addView(content);
+
+                // Add completed row to instruction container
+                LinearLayout.LayoutParams rowParams =
+                        new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT
+                        );
+                rowParams.bottomMargin = (int) (18 * getResources().getDisplayMetrics().density);
+
+                instructionRows.addView(row, rowParams);
+            }
+        };
+        refreshInstructions.run();
+
+        //Opens dialog popup for user to edit instruction title and description
+        editInstructions.setOnClickListener(v -> {
+            LinearLayout layout = new LinearLayout(requireContext());
+            layout.setOrientation(LinearLayout.VERTICAL);
+            ScrollView scrollView = new ScrollView(requireContext());
+            scrollView.addView(layout);
+
+            int padding1 = (int) (54 * getResources().getDisplayMetrics().density);
+            layout.setPadding(padding1, padding1, padding1, padding1);
+
+            //Set text values
+            ArrayList<EditText> titleInputs = new ArrayList<>();
+            ArrayList<EditText> descriptionInputs = new ArrayList<>();
+
+
+            //Creates three editable fields for instruction title and descriptions
+
+            for (int i = 0; i < instructionTitles.size(); i++) {
+
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.VERTICAL);
+
+                EditText instructTitle = new EditText(requireContext());
+                EditText instructDescription = new EditText(requireContext());
+
+                instructTitle.setText(instructionTitles.get(i));
+                instructDescription.setText(instructionDescriptions.get(i));
+
+                titleInputs.add(instructTitle);
+                descriptionInputs.add(instructDescription);
+
+                // Add fields to the row
+                row.addView(instructTitle);
+                row.addView(instructDescription);
+
+                // Delete Button
+                ImageButton delete = new ImageButton(requireContext());
+                delete.setImageResource(R.drawable.ic_delete);
+                delete.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+
+                row.addView(delete);
+
+                delete.setOnClickListener(deleteView -> {
+                    int index = titleInputs.indexOf(instructTitle);
+
+                    titleInputs.remove(index);
+                    descriptionInputs.remove(index);
+
+                    layout.removeView(row);
+                });
+
+                layout.addView(row);
+            }
+            //Button to add additional instructions
+            Button addStep = new Button(requireContext());
+            addStep.setText("+ Add Step");
+
+            addStep.setOnClickListener(addView -> {
+
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.VERTICAL);
+
+                EditText instructTitle = new EditText(requireContext());
+                instructTitle.setHint("Step Title");
+
+                EditText instructDescription = new EditText(requireContext());
+                instructDescription.setHint("Step Description");
+
+                ImageButton delete = new ImageButton(requireContext());
+                delete.setImageResource(R.drawable.ic_delete);
+                delete.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+
+                titleInputs.add(instructTitle);
+                descriptionInputs.add(instructDescription);
+
+                row.addView(instructTitle);
+                row.addView(instructDescription);
+                row.addView(delete);
+
+                delete.setOnClickListener(deleteView -> {
+                    int index = titleInputs.indexOf(instructTitle);
+
+                    titleInputs.remove(index);
+                    descriptionInputs.remove(index);
+
+                    layout.removeView(row);
+                });
+
+                layout.addView(row, layout.indexOfChild(addStep));
+            });
+
+            layout.addView(addStep);
+
+            //Creates dialog(popup) with title, save, and cancel options
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Edit Instructions")
+                    .setView(scrollView)
+                    .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                    //Updates profile information when user saves changes
+                    .setPositiveButton("Save", (dialog, which) -> {
+
+                        instructionTitles.clear();
+                        instructionDescriptions.clear();
+
+                        for (int i = 0; i < titleInputs.size(); i++) {
+                            instructionTitles.add(titleInputs.get(i).getText().toString());
+
+                            instructionDescriptions.add(
+                                    descriptionInputs.get(i).getText().toString()
+                            );
+                        }
+                        refreshInstructions.run();
+                    })
+                    .show();
+        });
         return view;
     }
 

@@ -234,130 +234,12 @@
 
                     </LinearLayout>
 
-                    <!-- Step 1 -->
+                    <!-- Dynamic Ingredient Rows -->
                     <LinearLayout
+                        android:id="@+id/instructionRows"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="18dp">
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:gravity="center"
-                            android:text="1"
-                            android:textStyle="bold"
-                            android:textColor="@color/primary_green"
-                            android:background="@drawable/step_circle"/>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:layout_marginStart="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Cook the orzo"
-                                android:textStyle="bold"
-                                android:textSize="16sp"
-                                android:textColor="@color/black"/>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:text="Bring a pan of salted water to a boil. Cook the orzo for 9–11 minutes, adding the peas for the final 2 minutes. Save a cup of cooking water, then drain."
-                                android:textSize="14sp"
-                                android:lineSpacingExtra="3dp"
-                                android:textColor="@color/black"/>
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Step 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="18dp">
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:gravity="center"
-                            android:text="2"
-                            android:textStyle="bold"
-                            android:textColor="@color/primary_green"
-                            android:background="@drawable/step_circle"/>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:layout_marginStart="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Golden edges, please"
-                                android:textStyle="bold"
-                                android:textSize="16sp"
-                                android:textColor="@color/black"/>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:text="Dice the zucchini. Heat the olive oil in a wide pan and sauté for 4–6 minutes, until tender and golden. Season with salt and pepper."
-                                android:textSize="14sp"
-                                android:lineSpacingExtra="3dp"
-                                android:textColor="@color/black"/>
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Step 3 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="20dp">
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:gravity="center"
-                            android:text="3"
-                            android:textStyle="bold"
-                            android:textColor="@color/primary_green"
-                            android:background="@drawable/step_circle"/>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:layout_marginStart="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Bring it all together"
-                                android:textStyle="bold"
-                                android:textSize="16sp"
-                                android:textColor="@color/black"/>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:text="Toss the orzo and peas with the zucchini, lemon zest and juice. Stir in the parmesan and a splash of cooking water. Finish with torn basil and serve warm."
-                                android:textSize="14sp"
-                                android:lineSpacingExtra="3dp"
-                                android:textColor="@color/black"/>
-                        </LinearLayout>
+                        android:orientation="vertical" />
                     </LinearLayout>
 
                     <!-- Make It Yours -->
@@ -391,6 +273,7 @@
                                 android:clickable="true"
                                 android:textSize="14sp"/>
                         </LinearLayout>
+                    </LinearLayout>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -400,9 +283,7 @@
                             android:textSize="14sp"
                             android:textColor="@color/primary_green"/>
 
-                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
