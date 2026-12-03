@@ -1,31 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:background="#F8F1D8">
 
-    <LinearLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My Cookbook"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#29332C"
+        android:fontFamily="@font/lora_font"/>
+
+    <EditText
+        android:id="@+id/recipeSearch"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center">
-        <TextView
-            android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Search your recipes"
+        android:singleLine="true"
+        android:layout_marginTop="12dp"/>
+
+    <Button
+        android:id="@+id/addRecipeButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Create Recipe"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#4B6B50"/>
+
+    <TextView
+        android:id="@+id/emptyRecipesMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your cookbook is empty. Add your first recipe!"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="#858B82"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/recipeList"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cookbook"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:orientation="vertical"/>
 
-        <Button
-            android:id="@+id/recipeButton"
-            android:gravity="center"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Recipe Details" />
+    </ScrollView>
 
-
-    </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1013765648162",
+    "project_id": "techchefs-89c70",
+    "storage_bucket": "techchefs-89c70.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1013765648162:android:7553f428e644eb6a6b7f7b",
+        "android_client_info": {
+          "package_name": "com.example.cookbook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWUOvNAZJvcOqJT9WqlBmrlleOX2ebcYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

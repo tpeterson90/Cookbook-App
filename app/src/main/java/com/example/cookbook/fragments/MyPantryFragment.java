@@ -21,9 +21,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.example.cookbook.R;
 import com.example.cookbook.PantryItem;
-
+import com.example.cookbook.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -39,19 +38,29 @@ public class MyPantryFragment extends Fragment {
 
     private Button addIngredientButton;
     private EditText searchPantry;
-
     private LinearLayout ingredientList;
-
     private TextView emptyPantryMessage;
     private TextView pantryItemCount;
 
-    private ArrayList<PantryItem> pantryItems =
-            new ArrayList<>();
+    private ArrayList<PantryItem> pantryItems = new ArrayList<>();
 
     private String currentUserID;
-
     private ValueEventListener pantryListener;
 
+    private final String[] units = {
+            "Pieces",
+            "Cups",
+            "Tablespoons",
+            "Teaspoons",
+            "Grams (g)",
+            "Kilograms (kg)",
+            "Milliliters (ml)",
+            "Liters (L)",
+            "Ounces (oz)",
+            "Pounds (lbs)",
+            "Cans",
+            "Bottles"
+    };
 
     // Create Pantry screen
     @Nullable
@@ -83,7 +92,6 @@ public class MyPantryFragment extends Fragment {
         pantryItemCount =
                 view.findViewById(R.id.pantryItemCount);
 
-
         // Check Firebase Authentication
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
 
@@ -94,7 +102,6 @@ public class MyPantryFragment extends Fragment {
             ).show();
 
             addIngredientButton.setEnabled(false);
-
             return view;
         }
 
@@ -106,15 +113,15 @@ public class MyPantryFragment extends Fragment {
         pantryRef = FirebaseDatabase.getInstance()
                 .getReference("PantryItems");
 
-        // Add button functionality
+        // Add ingredient button
         addIngredientButton.setOnClickListener(v ->
                 showAddIngredientDialog()
         );
 
-        // Load pantry
+        // Load pantry items
         loadPantryItems();
 
-        // Search functionality
+        // Search ingredients
         searchPantry.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -143,9 +150,34 @@ public class MyPantryFragment extends Fragment {
         return view;
     }
 
+    // Create measurement unit dropdown
+    private Spinner createUnitSpinner(String selectedUnit) {
 
-    // Open Add Ingredient dialog
-    private void showAddIngredientDialog() {
+        Spinner spinner = new Spinner(requireContext());
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_spinner_item,
+                units
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinner.setAdapter(adapter);
+
+        int position = adapter.getPosition(selectedUnit);
+
+        if (position >= 0) {
+            spinner.setSelection(position);
+        }
+
+        return spinner;
+    }
+
+    // Create dialog layout
+    private LinearLayout createDialogLayout() {
 
         LinearLayout layout =
                 new LinearLayout(requireContext());
@@ -158,16 +190,25 @@ public class MyPantryFragment extends Fragment {
         );
 
         layout.setPadding(
-                padding, padding, padding, padding
+                padding,
+                padding,
+                padding,
+                padding
         );
 
-        // Ingredient name
+        return layout;
+    }
+
+    // Open Add Ingredient dialog
+    private void showAddIngredientDialog() {
+
+        LinearLayout layout = createDialogLayout();
+
         EditText ingredientInput =
                 new EditText(requireContext());
 
         ingredientInput.setHint("Ingredient name");
 
-        // Quantity
         EditText quantityInput =
                 new EditText(requireContext());
 
@@ -177,7 +218,6 @@ public class MyPantryFragment extends Fragment {
                 android.text.InputType.TYPE_CLASS_NUMBER
         );
 
-        // Measurement unit dropdown
         TextView unitLabel =
                 new TextView(requireContext());
 
@@ -185,43 +225,12 @@ public class MyPantryFragment extends Fragment {
         unitLabel.setTextSize(14);
         unitLabel.setPadding(0, 16, 0, 4);
 
-        Spinner unitSpinner =
-                new Spinner(requireContext());
+        Spinner unitSpinner = createUnitSpinner("Pieces");
 
-        String[] units = {
-                "Pieces",
-                "Cups",
-                "Tablespoons",
-                "Teaspoons",
-                "Grams (g)",
-                "Kilograms (kg)",
-                "Milliliters (ml)",
-                "Liters (L)",
-                "Ounces (oz)",
-                "Pounds (lbs)",
-                "Cans",
-                "Bottles",
-        };
-
-        ArrayAdapter<String> adapter =
-                new ArrayAdapter<>(
-                        requireContext(),
-                        android.R.layout.simple_spinner_item,
-                        units
-                );
-
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-
-        unitSpinner.setAdapter(adapter);
-
-        // Add fields to dialog
         layout.addView(ingredientInput);
         layout.addView(quantityInput);
         layout.addView(unitLabel);
         layout.addView(unitSpinner);
-
 
         AlertDialog dialog =
                 new AlertDialog.Builder(requireContext())
@@ -231,87 +240,96 @@ public class MyPantryFragment extends Fragment {
                         .setNegativeButton("Cancel", null)
                         .create();
 
-        dialog.setOnShowListener(d -> {
-
-            Button addButton =
-                    dialog.getButton(
-                            AlertDialog.BUTTON_POSITIVE
-                    );
-
-            addButton.setOnClickListener(v -> {
-
-                String name = ingredientInput
-                        .getText().toString().trim();
-
-                String quantityText = quantityInput
-                        .getText().toString().trim();
-
-                String unit = unitSpinner
-                        .getSelectedItem().toString();
-
-                // Validate fields
-                if (name.isEmpty() || quantityText.isEmpty()) {
-
-                    Toast.makeText(
-                            requireContext(),
-                            "Please fill in all fields",
-                            Toast.LENGTH_SHORT
-                    ).show();
-
-                    return;
-                }
-
-                int quantity;
-
-                try {
-                    quantity = Integer.parseInt(quantityText);
-
-                } catch (NumberFormatException e) {
-
-                    Toast.makeText(
-                            requireContext(),
-                            "Enter a valid quantity",
-                            Toast.LENGTH_SHORT
-                    ).show();
-
-                    return;
-                }
-
-                if (quantity <= 0) {
-
-                    Toast.makeText(
-                            requireContext(),
-                            "Quantity must be greater than zero",
-                            Toast.LENGTH_SHORT
-                    ).show();
-
-                    return;
-                }
-
-                // Save ingredient
-                addIngredient(name, quantity, unit);
-
-                dialog.dismiss();
-            });
-        });
-
+        // Show dialog before attaching button listener
         dialog.show();
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+
+                    String name = ingredientInput
+                            .getText().toString().trim();
+
+                    String quantityText = quantityInput
+                            .getText().toString().trim();
+
+                    String unit = unitSpinner
+                            .getSelectedItem().toString();
+
+                    if (name.isEmpty() || quantityText.isEmpty()) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Please fill in all fields",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    int quantity;
+
+                    try {
+                        quantity = Integer.parseInt(quantityText);
+
+                    } catch (NumberFormatException e) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Enter a valid quantity",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    if (quantity <= 0) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Quantity must be greater than zero",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    addIngredient(name, quantity, unit);
+                    dialog.dismiss();
+                });
     }
 
-
-    // Save ingredient to Firebase
+    // Save new ingredient to Firebase
     private void addIngredient(
             String name,
             int quantity,
             String unit) {
 
+        android.util.Log.d(
+                "PANTRY_DEBUG",
+                "Add button triggered"
+        );
+
         if (currentUserID == null || pantryRef == null) {
+
+            Toast.makeText(
+                    requireContext(),
+                    "Unable to connect to Firebase",
+                    Toast.LENGTH_SHORT
+            ).show();
+
             return;
         }
 
         String itemID = pantryRef.push().getKey();
 
         if (itemID == null) {
+
+            Toast.makeText(
+                    requireContext(),
+                    "Unable to create ingredient",
+                    Toast.LENGTH_SHORT
+            ).show();
+
             return;
         }
 
@@ -328,6 +346,11 @@ public class MyPantryFragment extends Fragment {
 
                 .addOnSuccessListener(unused -> {
 
+                    android.util.Log.d(
+                            "PANTRY_DEBUG",
+                            "Firebase save successful"
+                    );
+
                     if (getContext() != null) {
 
                         Toast.makeText(
@@ -340,6 +363,12 @@ public class MyPantryFragment extends Fragment {
 
                 .addOnFailureListener(e -> {
 
+                    android.util.Log.e(
+                            "PANTRY_DEBUG",
+                            "Firebase save failed",
+                            e
+                    );
+
                     if (getContext() != null) {
 
                         Toast.makeText(
@@ -351,8 +380,211 @@ public class MyPantryFragment extends Fragment {
                 });
     }
 
+    // Open Edit Ingredient dialog
+    private void showEditIngredientDialog(PantryItem item) {
 
-    // Retrieve ingredients from Firebase
+        LinearLayout layout = createDialogLayout();
+
+        EditText nameInput =
+                new EditText(requireContext());
+
+        nameInput.setHint("Ingredient name");
+        nameInput.setText(item.getIngredientName());
+
+        EditText quantityInput =
+                new EditText(requireContext());
+
+        quantityInput.setHint("Quantity");
+
+        quantityInput.setInputType(
+                android.text.InputType.TYPE_CLASS_NUMBER
+        );
+
+        quantityInput.setText(
+                String.valueOf(item.getQuantity())
+        );
+
+        TextView unitLabel =
+                new TextView(requireContext());
+
+        unitLabel.setText("Measurement Unit");
+        unitLabel.setPadding(0, 16, 0, 4);
+
+        Spinner unitSpinner =
+                createUnitSpinner(item.getUnit());
+
+        layout.addView(nameInput);
+        layout.addView(quantityInput);
+        layout.addView(unitLabel);
+        layout.addView(unitSpinner);
+
+        AlertDialog dialog =
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Edit Ingredient")
+                        .setView(layout)
+                        .setPositiveButton("Save", null)
+                        .setNegativeButton("Cancel", null)
+                        .create();
+
+        dialog.show();
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+
+                    String name = nameInput
+                            .getText().toString().trim();
+
+                    String quantityText = quantityInput
+                            .getText().toString().trim();
+
+                    if (name.isEmpty() || quantityText.isEmpty()) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Please fill in all fields",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    int quantity;
+
+                    try {
+                        quantity = Integer.parseInt(quantityText);
+
+                    } catch (NumberFormatException e) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Enter a valid quantity",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    if (quantity <= 0) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Quantity must be greater than zero",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        return;
+                    }
+
+                    item.setIngredientName(name);
+                    item.setQuantity(quantity);
+                    item.setUnit(
+                            unitSpinner.getSelectedItem().toString()
+                    );
+
+                    updateIngredient(item);
+                    dialog.dismiss();
+                });
+    }
+
+    // Update ingredient in Firebase
+    private void updateIngredient(PantryItem item) {
+
+        String itemID = item.getPantryItemID();
+
+        if (itemID == null || pantryRef == null) {
+
+            Toast.makeText(
+                    requireContext(),
+                    "Ingredient ID is missing",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        pantryRef.child(itemID)
+                .setValue(item)
+
+                .addOnSuccessListener(unused -> {
+
+                    if (getContext() != null) {
+
+                        Toast.makeText(
+                                getContext(),
+                                "Ingredient updated!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+
+                .addOnFailureListener(e -> {
+
+                    if (getContext() != null) {
+
+                        Toast.makeText(
+                                getContext(),
+                                "Update failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    // Show delete confirmation
+    private void showDeleteConfirmation(PantryItem item) {
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Delete Ingredient")
+                .setMessage(
+                        "Delete " + item.getIngredientName()
+                                + " from your pantry?"
+                )
+                .setPositiveButton("Delete", (dialog, which) -> {
+
+                    String itemID = item.getPantryItemID();
+
+                    if (itemID == null || pantryRef == null) {
+                        return;
+                    }
+
+                    deleteIngredient(itemID);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    // Delete ingredient from Firebase
+    private void deleteIngredient(String itemID) {
+
+        pantryRef.child(itemID)
+                .removeValue()
+
+                .addOnSuccessListener(unused -> {
+
+                    if (getContext() != null) {
+
+                        Toast.makeText(
+                                getContext(),
+                                "Ingredient deleted!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+
+                .addOnFailureListener(e -> {
+
+                    if (getContext() != null) {
+
+                        Toast.makeText(
+                                getContext(),
+                                "Delete failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    // Retrieve current user's ingredients from Firebase
     private void loadPantryItems() {
 
         pantryListener = new ValueEventListener() {
@@ -367,19 +599,27 @@ public class MyPantryFragment extends Fragment {
                         snapshot.getChildren()) {
 
                     PantryItem item =
-                            itemSnapshot.getValue(
-                                    PantryItem.class
-                            );
+                            itemSnapshot.getValue(PantryItem.class);
 
                     if (item != null) {
+
+                        if (item.getPantryItemID() == null) {
+
+                            item.setPantryItemID(
+                                    itemSnapshot.getKey()
+                            );
+                        }
+
                         pantryItems.add(item);
                     }
                 }
 
-                String search = searchPantry
-                        .getText().toString();
+                if (getView() != null) {
 
-                displayPantryItems(search);
+                    displayPantryItems(
+                            searchPantry.getText().toString()
+                    );
+                }
             }
 
             @Override
@@ -403,11 +643,12 @@ public class MyPantryFragment extends Fragment {
                 .addValueEventListener(pantryListener);
     }
 
-
-    // Display ingredients in Pantry
+    // Display pantry ingredients
     private void displayPantryItems(String search) {
 
-        if (getContext() == null) return;
+        if (getContext() == null) {
+            return;
+        }
 
         ingredientList.removeAllViews();
 
@@ -428,14 +669,12 @@ public class MyPantryFragment extends Fragment {
 
             count++;
 
-            // Ingredient row
+            // Create ingredient row
             LinearLayout row =
                     new LinearLayout(requireContext());
 
             row.setOrientation(LinearLayout.HORIZONTAL);
-
             row.setGravity(Gravity.CENTER_VERTICAL);
-
             row.setPadding(0, 16, 0, 16);
 
             // Ingredient name
@@ -452,22 +691,21 @@ public class MyPantryFragment extends Fragment {
                     android.graphics.Color.rgb(41, 51, 44)
             );
 
-            ingredientName.setLayoutParams(
+            LinearLayout.LayoutParams nameParams =
                     new LinearLayout.LayoutParams(
                             0,
                             ViewGroup.LayoutParams.WRAP_CONTENT,
                             1
-                    )
-            );
+                    );
+
+            ingredientName.setLayoutParams(nameParams);
 
             // Quantity and unit
             TextView quantityView =
                     new TextView(requireContext());
 
             quantityView.setText(
-                    item.getQuantity()
-                            + " "
-                            + item.getUnit()
+                    item.getQuantity() + " " + item.getUnit()
             );
 
             quantityView.setTextSize(14);
@@ -479,9 +717,21 @@ public class MyPantryFragment extends Fragment {
             row.addView(ingredientName);
             row.addView(quantityView);
 
+            // Tap to edit ingredient
+            row.setOnClickListener(v ->
+                    showEditIngredientDialog(item)
+            );
+
+            // Long press to delete ingredient
+            row.setOnLongClickListener(v -> {
+
+                showDeleteConfirmation(item);
+                return true;
+            });
+
             ingredientList.addView(row);
 
-            // Divider
+            // Add divider
             View divider = new View(requireContext());
 
             divider.setBackgroundColor(
@@ -504,7 +754,7 @@ public class MyPantryFragment extends Fragment {
                 count + (count == 1 ? " item" : " items")
         );
 
-        // Empty pantry message
+        // Show empty state
         if (count == 0) {
 
             emptyPantryMessage.setVisibility(View.VISIBLE);
@@ -529,14 +779,14 @@ public class MyPantryFragment extends Fragment {
         }
     }
 
-
-    // Remove Firebase listener
+    // Remove Firebase listener when leaving screen
     @Override
     public void onDestroyView() {
 
         if (pantryRef != null && pantryListener != null) {
 
             pantryRef.removeEventListener(pantryListener);
+            pantryListener = null;
         }
 
         super.onDestroyView();
