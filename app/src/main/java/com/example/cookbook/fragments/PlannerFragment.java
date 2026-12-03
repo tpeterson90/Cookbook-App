@@ -19,10 +19,8 @@ import com.example.cookbook.Recipe;
 import com.example.cookbook.RecipeGroceryHelper;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -102,6 +100,11 @@ public class PlannerFragment extends Fragment {
         breakfastMeal = view.findViewById(R.id.breakfastMeal);
         lunchMeal = view.findViewById(R.id.lunchMeal);
         dinnerMeal = view.findViewById(R.id.dinnerMeal);
+
+        // Allows users to remove a planned meal by tapping it
+        breakfastMeal.setOnClickListener(v -> showMealOptions("breakfast"));
+        lunchMeal.setOnClickListener(v -> showMealOptions("lunch"));
+        dinnerMeal.setOnClickListener(v -> showMealOptions("dinner"));
 
         Button addMeal = view.findViewById(R.id.addMealButton);
         Button previous = view.findViewById(R.id.previousWeekButton);
@@ -299,6 +302,52 @@ public class PlannerFragment extends Fragment {
                                 Toast.LENGTH_LONG).show());
     }
 
+    // Displays options for a planned meal
+    private void showMealOptions(String type) {
+
+        TextView mealView = getMealTextView(type);
+
+        if (mealView == null) return;
+
+        String mealName = mealView.getText().toString();
+
+        if (mealName.startsWith("No ")) {
+            Toast.makeText(requireContext(),
+                    "No meal planned for this slot.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(mealName)
+                .setMessage("Would you like to remove this meal?")
+                .setPositiveButton("Remove Meal",
+                        (dialog, which) -> removeMeal(type))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    // Removes a planned meal from Firebase
+    private void removeMeal(String type) {
+
+        String date = dateKey(selectedDay);
+
+        plansRef.child(date)
+                .child(type)
+                .removeValue()
+                .addOnSuccessListener(unused -> {
+                    Toast.makeText(requireContext(),
+                            "Meal removed!",
+                            Toast.LENGTH_SHORT).show();
+
+                    loadSelectedDay();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(requireContext(),
+                                "Could not remove meal: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
+    }
+
     // Generates one combined grocery list for all planned meals in the displayed week
     private void generateWeeklyGroceries() {
 
@@ -340,6 +389,7 @@ public class PlannerFragment extends Fragment {
                     userId,
                     weeklyRecipes
             );
+
         }).addOnFailureListener(e ->
                 Toast.makeText(requireContext(),
                         "Could not load weekly plan: " + e.getMessage(),
