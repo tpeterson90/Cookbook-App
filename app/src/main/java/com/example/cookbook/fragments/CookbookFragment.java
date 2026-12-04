@@ -206,7 +206,22 @@ public class CookbookFragment extends Fragment {
                 card.addView(description);
             }
 
-            card.setOnClickListener(v -> showRecipeDetails(recipe));
+            card.setOnClickListener(v -> {
+
+                RecipeDetailFragment detailFragment =
+                        RecipeDetailFragment.newInstance(recipe);
+
+                requireActivity()
+                        .getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(
+                                R.id.fragmentContainer,
+                                detailFragment,
+                                "recipe_detail"
+                        )
+                        .addToBackStack("recipe_detail")
+                        .commit();
+            });
 
             card.setOnLongClickListener(v -> {
 

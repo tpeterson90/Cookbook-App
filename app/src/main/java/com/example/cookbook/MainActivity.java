@@ -50,19 +50,15 @@ public class MainActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
 
-        /*
-         * Require the user to be signed in before entering the app.
-         */
-        FirebaseAuth firebaseAuth =
-                FirebaseAuth.getInstance();
+        // Require authentication before entering the application
+        FirebaseAuth firebaseAuth = FirebaseAuth.getInstance();
 
         if (firebaseAuth.getCurrentUser() == null) {
 
-            Intent intent =
-                    new Intent(
-                            MainActivity.this,
-                            SignIn.class
-                    );
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SignIn.class
+            );
 
             intent.addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK
@@ -74,46 +70,23 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        WindowCompat.enableEdgeToEdge(
-                getWindow()
+        WindowCompat.enableEdgeToEdge(getWindow());
+
+        setContentView(R.layout.activity_main);
+
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
+        bottomNavigation = findViewById(R.id.bottomNavigation);
+
+        bottomNavigation.setItemActiveIndicatorColor(
+                ColorStateList.valueOf(
+                        getColor(R.color.nav_active_indicator)
+                )
         );
 
-        setContentView(
-                R.layout.activity_main
-        );
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
 
-        drawerLayout =
-                findViewById(
-                        R.id.drawerLayout
-                );
-
-        navigationView =
-                findViewById(
-                        R.id.navigationView
-                );
-
-        bottomNavigation =
-                findViewById(
-                        R.id.bottomNavigation
-                );
-
-        bottomNavigation
-                .setItemActiveIndicatorColor(
-                        ColorStateList.valueOf(
-                                getColor(
-                                        R.color.nav_active_indicator
-                                )
-                        )
-                );
-
-        MaterialToolbar toolbar =
-                findViewById(
-                        R.id.toolbar
-                );
-
-        setSupportActionBar(
-                toolbar
-        );
+        setSupportActionBar(toolbar);
 
         ActionBarDrawerToggle drawerToggle =
                 new ActionBarDrawerToggle(
@@ -124,90 +97,68 @@ public class MainActivity extends AppCompatActivity {
                         R.string.navigation_drawer_close
                 );
 
-        drawerLayout.addDrawerListener(
-                drawerToggle
-        );
-
+        drawerLayout.addDrawerListener(drawerToggle);
         drawerToggle.syncState();
 
-        navigationView
-                .setNavigationItemSelectedListener(
-                        item -> {
+        navigationView.setNavigationItemSelectedListener(item -> {
 
-                            showPage(
-                                    item.getItemId()
-                            );
+            showPage(item.getItemId());
 
-                            return true;
-                        }
-                );
+            return true;
+        });
 
-        bottomNavigation
-                .setOnItemSelectedListener(
-                        item -> {
+        bottomNavigation.setOnItemSelectedListener(item -> {
 
-                            showPage(
-                                    item.getItemId()
-                            );
+            showPage(item.getItemId());
 
-                            return true;
-                        }
-                );
+            return true;
+        });
 
         AppBarLayout appBarLayout =
-                findViewById(
-                        R.id.appBarLayout
-                );
+                findViewById(R.id.appBarLayout);
 
         View fragmentContainer =
-                findViewById(
-                        R.id.fragmentContainer
-                );
+                findViewById(R.id.fragmentContainer);
 
         View drawerHeader =
-                navigationView
-                        .getHeaderView(0);
+                navigationView.getHeaderView(0);
 
         int drawerHeaderPaddingTop =
                 drawerHeader.getPaddingTop();
 
-        ViewCompat
-                .setOnApplyWindowInsetsListener(
-                        findViewById(
-                                R.id.main
-                        ),
-                        (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main),
+                (view, insets) -> {
 
-                            Insets bars =
-                                    insets.getInsets(
-                                            WindowInsetsCompat.Type.systemBars()
-                                                    | WindowInsetsCompat.Type.displayCutout()
-                                    );
+                    Insets bars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                                    | WindowInsetsCompat.Type.displayCutout()
+                    );
 
-                            appBarLayout.setPadding(
-                                    bars.left,
-                                    bars.top,
-                                    bars.right,
-                                    0
-                            );
+                    appBarLayout.setPadding(
+                            bars.left,
+                            bars.top,
+                            bars.right,
+                            0
+                    );
 
-                            fragmentContainer.setPadding(
-                                    bars.left,
-                                    0,
-                                    bars.right,
-                                    0
-                            );
+                    fragmentContainer.setPadding(
+                            bars.left,
+                            0,
+                            bars.right,
+                            0
+                    );
 
-                            drawerHeader.setPadding(
-                                    drawerHeader.getPaddingLeft(),
-                                    drawerHeaderPaddingTop + bars.top,
-                                    drawerHeader.getPaddingRight(),
-                                    drawerHeader.getPaddingBottom()
-                            );
+                    drawerHeader.setPadding(
+                            drawerHeader.getPaddingLeft(),
+                            drawerHeaderPaddingTop + bars.top,
+                            drawerHeader.getPaddingRight(),
+                            drawerHeader.getPaddingBottom()
+                    );
 
-                            return insets;
-                        }
-                );
+                    return insets;
+                }
+        );
 
         if (savedInstanceState == null) {
 
@@ -242,25 +193,20 @@ public class MainActivity extends AppCompatActivity {
 
         } else {
 
-            currentPageId =
-                    savedInstanceState.getInt(
-                            KEY_CURRENT_PAGE,
-                            R.id.nav_cookbook
-                    );
+            currentPageId = savedInstanceState.getInt(
+                    KEY_CURRENT_PAGE,
+                    R.id.nav_cookbook
+            );
         }
 
-        showPage(
-                currentPageId
-        );
+        showPage(currentPageId);
     }
 
     @Override
     protected void onSaveInstanceState(
             @NonNull Bundle outState) {
 
-        super.onSaveInstanceState(
-                outState
-        );
+        super.onSaveInstanceState(outState);
 
         outState.putInt(
                 KEY_CURRENT_PAGE,
@@ -268,125 +214,87 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    private void showPage(
-            int pageId) {
-
-        currentPageId =
-                pageId;
+    // Switches between the main application pages
+    private void showPage(int pageId) {
 
         FragmentManager fragmentManager =
                 getSupportFragmentManager();
 
+        // Close the recipe detail page before switching tabs
+        fragmentManager.popBackStackImmediate(
+                null,
+                FragmentManager.POP_BACK_STACK_INCLUSIVE
+        );
+
+        currentPageId = pageId;
+
         FragmentTransaction transaction =
-                fragmentManager
-                        .beginTransaction();
+                fragmentManager.beginTransaction();
 
-        Fragment recipeDetail =
-                fragmentManager
-                        .findFragmentByTag(
-                                "recipe_detail"
-                        );
+        String visibleTag = tagForPage(pageId);
 
-        if (recipeDetail != null) {
-            transaction.remove(
-                    recipeDetail
-            );
-        }
-
-        String visibleTag =
-                tagForPage(
-                        pageId
-                );
-
-        for (String tag :
-                new String[]{
-                        TAG_COOKBOOK,
-                        TAG_GROCERIES,
-                        TAG_PLANNER,
-                        TAG_PROFILE,
-                        TAG_MY_PANTRY
-                }) {
+        for (String tag : new String[]{
+                TAG_COOKBOOK,
+                TAG_GROCERIES,
+                TAG_PLANNER,
+                TAG_PROFILE,
+                TAG_MY_PANTRY
+        }) {
 
             Fragment page =
-                    fragmentManager
-                            .findFragmentByTag(
-                                    tag
-                            );
+                    fragmentManager.findFragmentByTag(tag);
 
             if (page == null) {
                 continue;
             }
 
-            if (tag.equals(
-                    visibleTag)) {
+            if (tag.equals(visibleTag)) {
 
-                transaction.show(
-                        page
-                );
+                transaction.show(page);
 
             } else {
 
-                transaction.hide(
-                        page
-                );
+                transaction.hide(page);
             }
         }
 
         transaction.commit();
 
-        if (getSupportActionBar()
-                != null) {
+        if (getSupportActionBar() != null) {
 
-            getSupportActionBar()
-                    .setTitle(
-                            titleForPage(
-                                    pageId
-                            )
-                    );
+            getSupportActionBar().setTitle(
+                    titleForPage(pageId)
+            );
         }
 
-        navigationView
-                .setCheckedItem(
-                        pageId
-                );
+        navigationView.setCheckedItem(pageId);
 
-        if (bottomNavigation
-                .getMenu()
-                .findItem(pageId)
-                != null) {
+        if (bottomNavigation.getMenu().findItem(pageId) != null) {
 
-            bottomNavigation
-                    .getMenu()
+            bottomNavigation.getMenu()
                     .findItem(pageId)
                     .setChecked(true);
         }
 
-        drawerLayout
-                .closeDrawer(
-                        GravityCompat.START
-                );
+        drawerLayout.closeDrawer(GravityCompat.START);
     }
 
-    private int titleForPage(
-            int pageId) {
+    // Returns the toolbar title for the selected page
+    private int titleForPage(int pageId) {
 
-        if (pageId
-                == R.id.nav_groceries) {
+        if (pageId == R.id.nav_groceries) {
 
             return R.string.title_groceries;
 
-        } else if (pageId
-                == R.id.nav_planner) {
+        } else if (pageId == R.id.nav_planner) {
 
             return R.string.title_planner;
 
-        } else if (pageId
-                == R.id.nav_pantry) {
+        } else if (pageId == R.id.nav_pantry) {
 
             return R.string.title_pantry;
 
-        } else if (pageId
-                == R.id.nav_profile) {
+        } else if (pageId == R.id.nav_profile) {
 
             return R.string.title_profile;
         }
@@ -394,26 +302,22 @@ public class MainActivity extends AppCompatActivity {
         return R.string.title_cookbook;
     }
 
-    private String tagForPage(
-            int pageId) {
+    // Returns the fragment tag for the selected page
+    private String tagForPage(int pageId) {
 
-        if (pageId
-                == R.id.nav_groceries) {
+        if (pageId == R.id.nav_groceries) {
 
             return TAG_GROCERIES;
 
-        } else if (pageId
-                == R.id.nav_planner) {
+        } else if (pageId == R.id.nav_planner) {
 
             return TAG_PLANNER;
 
-        } else if (pageId
-                == R.id.nav_pantry) {
+        } else if (pageId == R.id.nav_pantry) {
 
             return TAG_MY_PANTRY;
 
-        } else if (pageId
-                == R.id.nav_profile) {
+        } else if (pageId == R.id.nav_profile) {
 
             return TAG_PROFILE;
         }
