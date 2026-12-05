@@ -13,6 +13,7 @@ public class Recipe {
     private String difficulty;
     private String instructions;
     private List<String> ingredients;
+    private String image;
 
     // Required empty constructor for Firebase.
     public Recipe() {
@@ -120,5 +121,15 @@ public class Recipe {
     // Updates the recipe ingredients.
     public void setIngredients(List<String> ingredients) {
         this.ingredients = ingredients;
+    }
+
+    // Returns the recipe image.
+    public String getImage() {
+        return image;
+    }
+
+    // Updates the recipe image.
+    public void setImage(String image) {
+        this.image = image;
     }
 }

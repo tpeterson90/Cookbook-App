@@ -48,7 +48,7 @@
                         android:fontFamily="@font/lora_font"
                         android:text="Your kitchen"
                         android:textColor="@color/colorPrimary"
-                        android:textSize="46sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -463,10 +463,12 @@
                         android:textSize="18sp" />
 
                     <ImageView
+                        android:id="@+id/openFeedback"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/open"
-                        android:src="@drawable/ic_chevron" />
+                        android:src="@drawable/ic_chevron"
+                        android:clickable="true"/>
 
                 </LinearLayout>
 
@@ -478,7 +480,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginTop="28dp"
                     android:layout_marginEnd="10dp"
-                    android:text="Sign Out"
+                    android:text="@string/sign_out"
                     android:textColor="@color/white"
                     android:textSize="16sp"
                     app:backgroundTint="@color/colorPrimary"
@@ -489,14 +491,14 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="30dp"
-                    android:text="For the everyday kind of cooking."
+                    android:text="@string/for_the_everyday_kind_of_cooking"
                     android:textColor="@color/colorSecondary" />
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:contentDescription="CookBook"
+                    android:contentDescription="@string/cookbook"
                     android:paddingTop="10dp"
                     android:paddingBottom="25dp"
                     android:src="@mipmap/ic_launcher" />

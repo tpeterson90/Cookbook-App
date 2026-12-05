@@ -38,5 +38,15 @@
     <!-- Recipes -->
     <string name="lemon_basil_orzo"><![CDATA[Lemon & Basil Orzo]]></string>
     <string name="fresh_simple"><![CDATA[FRESH & SIMPLE]]></string>
+    <string name="cookbook">CookBook</string>
+    <string name="for_the_everyday_kind_of_cooking">For the everyday kind of cooking.</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="a_little_sunshine_in_a_bowl_tender_orzo_golden_zucchini_and_a_generous_handful_of_basil">A little sunshine in a bowl. Tender orzo, golden zucchini and a generous handful of basil.</string>
+    <string name="_25_min">25 min</string>
+    <string name="easy">Easy</string>
+    <string name="vegetarian">Vegetarian</string>
+    <string name="add_to_meal_plan">Add to Meal Plan</string>
+    <string name="ingredients">Ingredients</string>
+    <string name="orzo">Orzo</string>
 
 </resources>

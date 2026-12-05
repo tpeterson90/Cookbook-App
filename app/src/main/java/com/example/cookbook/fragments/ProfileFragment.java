@@ -96,6 +96,8 @@ public class ProfileFragment extends Fragment {
                 view.findViewById(
                         R.id.edit_button
                 );
+        ImageView helpFeedback =
+                view.findViewById(R.id.openFeedback);
 
         Button peopleButton =
                 view.findViewById(
@@ -120,6 +122,17 @@ public class ProfileFragment extends Fragment {
         editButton.setOnClickListener(
                 clickedView -> openEditProfileDialog()
         );
+
+        helpFeedback.setOnClickListener(v -> {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Help & Feedback")
+                    .setMessage("Have questions or need assistance?\n\n" +
+                            "Call: 1-800-HELP-ME\n\n" +
+                            "Have feedback or suggestions?\n\n" +
+                            "Email: yourKitchen@gmail.com")
+                    .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                    .show();
+        });
 
         peopleButton.setOnClickListener(
                 clickedView -> showPeopleMenu(
@@ -649,4 +662,5 @@ public class ProfileFragment extends Fragment {
         requireActivity()
                 .finish();
     }
+
 }

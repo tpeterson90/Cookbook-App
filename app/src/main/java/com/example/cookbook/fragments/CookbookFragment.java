@@ -383,6 +383,9 @@ public class CookbookFragment extends Fragment {
                                     ingredientLines,
                                     steps
                             );
+                            if (existing != null) {
+                                recipe.setImage(existing.getImage());
+                            }
 
                             recipesRef.child(id)
                                     .setValue(recipe)
