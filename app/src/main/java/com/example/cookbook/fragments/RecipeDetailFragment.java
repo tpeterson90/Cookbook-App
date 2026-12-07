@@ -436,6 +436,58 @@ public class RecipeDetailFragment extends Fragment {
                 layout.addView(row);
             }
 
+            // Button to add another ingredient
+            Button addIngredient = new Button(requireContext());
+            addIngredient.setText("+ Add Ingredient");
+
+            addIngredient.setOnClickListener(addView -> {
+
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+
+                EditText name = new EditText(requireContext());
+                name.setHint("Ingredient");
+
+                EditText amount = new EditText(requireContext());
+                amount.setHint("Amount");
+
+                EditText unit = new EditText(requireContext());
+                unit.setHint("Unit");
+
+                ImageButton delete = new ImageButton(requireContext());
+                delete.setImageResource(R.drawable.ic_delete);
+                delete.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+
+                nameInputs.add(name);
+                amountInputs.add(amount);
+                unitInputs.add(unit);
+
+                row.addView(name, new LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f));
+
+                row.addView(amount, new LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+                row.addView(unit, new LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+                row.addView(delete);
+
+                delete.setOnClickListener(deleteView -> {
+                    int index = nameInputs.indexOf(name);
+
+                    nameInputs.remove(index);
+                    amountInputs.remove(index);
+                    unitInputs.remove(index);
+
+                    layout.removeView(row);
+                });
+
+                layout.addView(row, layout.indexOfChild(addIngredient));
+            });
+
+            layout.addView(addIngredient);
+
             //Creates dialog(popup) with save or cancel options
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle("Edit Ingredients")
@@ -508,6 +560,7 @@ public class RecipeDetailFragment extends Fragment {
                                             Toast.LENGTH_LONG).show();
                                 });
                     })
+
 
                     .show();
         });
